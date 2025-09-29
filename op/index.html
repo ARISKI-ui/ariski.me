@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ariski Putra — Portfolio </title>
+  <meta name="description" content="Portfolio komplit: hero, about, services, projects, experience, education, testimonials, blog, gallery, contact, resume." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07070a;
+      --card:#0f1214;
+      --muted:#a3a8ad;
+      --gold:#d4af37;
+      --accent:#1f2937;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;smooth-font-smoothing:antialiased;background:linear-gradient(180deg,#040405 0%,#0b0b0d 100%);color:#e9ecef;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;z-index:100;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+    .logo{display:flex;gap:10px;align-items:center;font-weight:800}
+    .mark{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#b88f2b);display:flex;align-items:center;justify-content:center;color:#111;font-family:'Playfair Display'}
+    nav a{color:var(--muted);font-weight:600;padding:6px 8px;border-radius:8px;font-size:14px}
+    nav a.cta{background:linear-gradient(90deg, rgba(212,175,55,0.10), rgba(212,175,55,0.04));color:var(--gold);border:1px solid rgba(212,175,55,0.12)}
+
+    .container{max-width:1200px;margin:110px auto 60px;padding:0 20px}
+    .grid{display:grid;gap:20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;border:1px solid rgba(255,255,255,0.03)}
+
+    h1{font-family:'Playfair Display',serif;font-size:40px;margin:0 0 8px}
+    .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(212,175,55,0.08);color:var(--gold);font-weight:700;margin-bottom:12px}
+    .subtitle{color:var(--muted);margin-bottom:14px}
+
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;font-weight:700;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06));color:var(--gold);border:1px solid rgba(212,175,55,0.18)}
+
+    .avatar{width:120px;height:120px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Sections */
+    section{margin-top:34px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .timeline{border-left:2px solid rgba(255,255,255,0.04);padding-left:18px}
+    .timeline-item{margin-bottom:18px;position:relative}
+    .timeline-item::before{content:'';position:absolute;left:-10px;top:4px;width:12px;height:12px;background:var(--gold);border-radius:50%}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-weight:700}
+
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+
+    .testi{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+
+    footer{margin:40px auto 80px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+    @media (max-width:600px){.grid-3{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.nav{padding:8px}h1{font-size:28px}nav{left:12px;transform:none}}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(10px);transition:all .6s ease-out}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><div class="mark">AP</div><div><strong>Ariski</strong> Putra</div></div>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#blog">Blog</a>
+    <a href="#gallery">Gallery</a>
+    <a class="cta" href="#contact">Contact</a>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero reveal">
+      <div class="card">
+        <span class="kicker">Developer • Designer • Problem Solver</span>
+        <h1>Ariski Putra — <span style="color:var(--gold)">Portfolio Super Komplit</span></h1>
+        <p class="subtitle">Menciptakan produk digital yang berkelas: website, aplikasi, brand identity, dan pengalaman pengguna yang memorable.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn primary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+          <a class="btn" href="#projects">Lihat Project</a>
+          <a class="btn" href="#resume" onclick="downloadResume()">Download Resume</a>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="display:flex;gap:12px;align-items:center"><div style="font-weight:800;font-size:20px;color:var(--gold)">15+</div><div style="color:var(--muted)">Projects</div></div>
+          <div class="card" style="display:flex;gap:12px;align-items:center"><div style="font-weight:800;font-size:20px;color:var(--gold)">5+</div><div style="color:var(--muted)">Years Experience</div></div>
+          <div class="card" style="display:flex;gap:12px;align-items:center"><div style="font-weight:800;font-size:20px;color:var(--gold)">4.9/5</div><div style="color:var(--muted)">Client Rating</div></div>
+        </div>
+      </div>
+
+      <aside class="card" style="text-align:center">
+        <div class="avatar" style="margin:0 auto 12px"><img src="1W.JPG" alt="avatar"></div>
+        <div style="font-weight:800">Ariski Putra</div>
+        <div style="color:var(--gold);font-weight:700;margin-bottom:8px">Software Engineer & UI/UX Enthusiast</div>
+        <p style="color:var(--muted);margin-bottom:12px">Saya membangun solusi yang dapat diskalakan, performa cepat, dan desain elegan.</p>
+        <div style="display:flex;gap:8px;justify-content:center"><a class="btn" href="#contact">Message</a><a class="btn primary" href="#projects">Portfolio</a></div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="card">
+        <h2>Tentang Saya</h2>
+        <p class="subtitle">Saya seorang pengembang full-stack yang juga punya jiwa desain. Saya percaya pada keseimbangan antara estetika dan performa.</p>
+        <div class="two-col" style="margin-top:12px">
+          <div>
+            <h3>Keahlian Utama</h3>
+            <div class="chips" style="margin-top:8px">
+              <div class="chip">HTML & CSS</div>
+              <div class="chip">JavaScript (ES6+)</div>
+              <div class="chip">React & Next.js</div>
+              <div class="chip">Node.js & Express</div>
+              <div class="chip">Figma & UI/UX</div>
+              <div class="chip">SQL & NoSQL</div>
+            </div>
+          </div>
+          <div>
+            <h3>Nilai & Metode</h3>
+            <ul style="color:var(--muted)">
+              <li>Clean code & best practices</li>
+              <li>Design thinking dalam setiap solusi</li>
+              <li>Komunikasi transparan & on-time delivery</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="reveal">
+      <h2>Services</h2>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><h3>Web Development</h3><p style="color:var(--muted)">Website responsif, SPA, PWA, integrasi API, dan optimasi performa.</p></div>
+        <div class="card"><h3>UI/UX Design</h3><p style="color:var(--muted)">Desain interface, prototyping, dan user testing untuk konversi lebih baik.</p></div>
+        <div class="card"><h3>Branding</h3><p style="color:var(--muted)">Identitas visual, logo, guideline, dan materi pemasaran.</p></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h2>Projects Unggulan</h2>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>Enterprise Dashboard</h3>
+          <p style="color:var(--muted)">Dashboard analitik untuk perusahaan besar, fitur chart interaktif, filter real-time, dan autentikasi tingkat lanjut.</p>
+          <div style="display:flex;gap:8px;margin-top:10px"><a class="btn">Detail</a><a class="btn primary">Live</a></div>
+        </div>
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>E-commerce Premium</h3>
+          <p style="color:var(--muted)">Platform toko online dengan checkout cepat, manajemen produk, dan integrasi pembayaran.</p>
+          <div style="display:flex;gap:8px;margin-top:10px"><a class="btn">Detail</a><a class="btn primary">Live</a></div>
+        </div>
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>Brand Portfolio</h3>
+          <p style="color:var(--muted)">Website portfolio untuk brand dengan animasi halus dan SEO-friendly structure.</p>
+          <div style="display:flex;gap:8px;margin-top:10px"><a class="btn">Detail</a><a class="btn primary">Live</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <h2>Experience</h2>
+      <div class="timeline" style="margin-top:12px">
+        <div class="timeline-item">
+          <div style="font-weight:800">Frontend Intern — PT TechNova</div>
+          <div style="color:var(--muted)">Jun 2022 — Dec 2022</div>
+          <div style="margin-top:6px;color:var(--muted)">Memperbaiki performa halaman, mengimplementasikan komponen UI, dan menulis dokumentasi.</div>
+        </div>
+        <div class="timeline-item">
+          <div style="font-weight:800">Software Engineer — Freelance</div>
+          <div style="color:var(--muted)">Jan 2023 — Sekarang</div>
+          <div style="margin-top:6px;color:var(--muted)">Mengembangkan website klien, integrasi API, dan arsitektur backend sederhana.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="reveal">
+      <h2>Education</h2>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>LP3I Medan</h3>
+          <div style="color:var(--muted)">Diploma — Teknologi Rekayasa Perangkat Lunak</div>
+          <div style="margin-top:6px;color:var(--muted)">2019 — 2023</div>
+        </div>
+        <div class="card" style="flex:1;min-width:260px">
+          <h3>Online Courses</h3>
+          <div style="color:var(--muted)">React, Node.js, UI/UX — berbagai platform pembelajaran</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="reveal">
+      <h2>Testimonials</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="testi card"><p style="font-style:italic">"Ariski profesional, hasilnya rapi dan tepat waktu."</p><div style="font-weight:800;margin-top:8px">— Budi (Client)</div></div>
+        <div class="testi card"><p style="font-style:italic">"Desainnya elegan, komunikasi sangat baik."</p><div style="font-weight:800;margin-top:8px">— Siti (Client)</div></div>
+        <div class="testi card"><p style="font-style:italic">"Mengerjakan project kompleks dengan solusi yang bersih."</p><div style="font-weight:800;margin-top:8px">— Rian (Client)</div></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="reveal">
+      <h2>Blog / Artikel</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="card"><h3>Optimasi Web: Tips Praktis</h3><p style="color:var(--muted)">Panduan singkat optimasi performa front-end.</p></div>
+        <div class="card"><h3>UI Trend 2025</h3><p style="color:var(--muted)">Trend desain yang patut dicoba di tahun ini.</p></div>
+        <div class="card"><h3>Membuat API Aman</h3><p style="color:var(--muted)">Prinsip keamanan dasar untuk API.</p></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="reveal">
+      <h2>Gallery / Showcase</h2>
+      <div class="gallery" style="margin-top:12px">
+        <img src="2W.jpg" alt="g1">
+        <img src="3W.jpg" alt="g2">
+        <img src="4W.jpg" alt="g3">
+        <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?q=80&w=800&auto=format&fit=crop" alt="g4">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <h2>Kontak</h2>
+      <div class="two-col" style="margin-top:12px">
+        <div class="card">
+          <form onsubmit="event.preventDefault();alert('Pesan terkirim! (Ganti alert dengan integrasi form)')">
+            <div style="display:flex;gap:8px;margin-bottom:8px"><input required placeholder='Nama' style='flex:1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit'><input required placeholder='Email' style='flex:1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit'></div>
+            <textarea required placeholder='Pesan' style='width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit;min-height:120px'></textarea>
+            <div style="margin-top:10px"><button class="btn primary" type="submit">Kirim Pesan</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Kontak Langsung</h3>
+          <p style="color:var(--muted)">Email: <strong style="color:var(--gold)">email@domain.com</strong></p>
+          <p style="color:var(--muted)">Telepon / WA: <strong style="color:var(--gold)">+62 812-3456-7890</strong></p>
+          <p style="color:var(--muted)">Lokasi: <strong style="color:var(--gold)">Medan, Indonesia</strong></p>
+          <div style="margin-top:12px;"><a class="btn">GitHub</a> <a class="btn">LinkedIn</a> <a class="btn">Dribbble</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="reveal">
+      <h2>Resume Singkat</h2>
+      <div class="card" style="margin-top:12px">
+        <h3>Ringkasan</h3>
+        <p style="color:var(--muted)">Software engineer dengan pengalaman pengembangan web full-stack dan desain UI/UX. Terbiasa bekerja agile dan berkolaborasi dengan tim lintas fungsi.</p>
+        <h4 style="margin-top:12px">Technical Highlights</h4>
+        <ul style="color:var(--muted)">
+          <li>HTML, CSS, JavaScript, React, Next.js</li>
+          <li>Node.js, Express, REST API</li>
+          <li>Figma, prototyping, user testing</li>
+          <li>Database: MySQL, MongoDB</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <strong>Ariski Putra</strong> — Portfolio Super Komplit • Semua hak dilindungi</footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    function showReveal(){const trigger=window.innerHeight-80;reveals.forEach(el=>{const rect=el.getBoundingClientRect();if(rect.top<trigger)el.classList.add('show')})}
+    window.addEventListener('scroll', showReveal);window.addEventListener('load', showReveal);
+
+    // Download resume (placeholder)
+    function downloadResume(){alert('Fitur download resume: ganti fungsi ini untuk mengunduh PDF resume sebenarnya.');}
+  </script>
+</body>
+</html>
